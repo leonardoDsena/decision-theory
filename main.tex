@@ -39,31 +39,21 @@
 \date{\today}
 \maketitle
 \begin{abstract}
-This paper aims to provide an axiomatic characterization of pseudo-rational
-multi-taste, multi-prior choice over menus of Anscombe--Aumann acts. Taking a
-choice correspondence as primitive, the framework allows for violations of
-the Weak Axiom of Revealed Preference. The main objective is to characterize
-choice correspondences admitting a representation of the form
-\[
-    c(A)=\bigcup_{(\pi,u)\in\mathcal{M}}
-    \operatorname*{arg\,max}_{f\in A}
-    \sum_{s\in S}\pi(s)\mathbb{E}_{f(s)}[u],
-\]
-where $\mathcal{M}$ is a set of prior--utility pairs, with each prior
-representing beliefs over states and each utility function representing a
-possible evaluation of prizes.
-
-The model follows the notion of justifiable choice: an act is chosen whenever
-it maximizes subjective expected utility under at least one admissible belief--taste
-pair. This allows for uncertainty regarding both the states of the world and
-the decision maker's tastes.
-
-The analysis focuses on compact metric prize spaces. The proposed approach draws on
-maximal menu arguments and Heller's (2012) minimax theorem method to
-investigate the connection between revealed choice and multi-utility
-representations. Finally, the paper seeks to explore how indecisiveness and
-indifference may be identified and distinguished from observed choice
-behavior.
+We provide an axiomatic characterization of pseudo-rational choice with multiple
+tastes and beliefs in an Anscombe--Aumann environment with a compact metric prize
+space. Taking a choice correspondence as primitive, we allow for violations of
+the Weak Axiom of Revealed Preference and for indecisiveness in both tastes and
+beliefs. An act is chosen from a menu if and only if it maximizes subjective
+expected utility with respect to at least one admissible probability--utility
+pair. Our approach combines a minimax argument with the convexity of maximal
+menus associated with observed choices to obtain a representation in terms of
+a compact set of state-dependent utilities. Once this representation is
+established, we impose a variant of one-side monotonicity to recover a
+state-independent representation. Neither result requires convexity of the
+representing family or the existence of best and worst prizes. We briefly
+explain how nonbinary choice may help distinguish indecisiveness from
+indifference and how the convexity of the set of utilities may affect binary
+choice.
 
 \medskip
 \noindent\textbf{Keywords:} Menu effects, Multiple priors, Multiple utilities, Incomplete preferences, Revealed preference, Indecisiveness.
@@ -104,7 +94,7 @@ For a prior $\pi\in\Delta(S)$ and a state-independent utility function $u\in C(X
 \[
     V_{\pi,u}(f):=\sum_{s\in S}\pi(s)\int_X u(x)\,df(s)(x).
 \]
-Here, $\Delta(S)$ is the simplex of probability distributions on $S$, endowed with its Euclidean topology. The space $\Delta(S)\times C(X)$ carries the product of this topology and the supremum-norm topology. Since $u$ is continuous and $X$ is compact, the integrals are well defined and $V_{\pi,u}$ is continuous and affine on $\mathcal{F}$. For a constant act $p\in\Delta(X)$, $V_{\pi,u}(p)=\int_X u(x)\,dp(x)$.
+Here, $\Delta(S)$ is the simplex of probability distributions on $S$, endowed with its Euclidean topology. The space $\Delta(S)\times C(X)$ carries the product of this topology and the supremum-norm topology. Since $u$ is continuous and $X$ is compact, the integrals are well defined and $V_{\pi,u}$ is continuous and affine on $\mathcal{F}$. We write $\mathds{E}_p(u):=\int_X u(x)\,dp(x)$ for $p\in\Delta(X)$ and $u\in C(X)$, so that $V_{\pi,u}(p)=\mathds{E}_p(u)$.
 
 \section{Representation Theorems}
 
@@ -231,7 +221,7 @@ Choice-based approaches, notably Heller (2012) and Safonov (2023), do not
 simultaneously allow for multiple priors and multiple utility functions.
 
 \medskip
-\noindent\textbf{Axiom 7 (Strict One-Side Monotonicity).} For every $A\in\mathcal{A}$ and every $f,g\in\mathcal{F}$, if $f\notin c\bigl(A\cup\{g(s)\}\bigr)$ for every $s\in S$, then $f\notin c\bigl(A\cup\{g\}\bigr)$.
+\noindent\textbf{Axiom 7 (Strict One-Side Monotonicity).} For every $A\in\mathcal{A}$, $f\in A$, and $g\in\mathcal{F}$, if $f\notin c\bigl(A\cup\{g(s)\}\bigr)$ for every $s\in S$, then $f\notin c\bigl(A\cup\{g\}\bigr)$.
 
 \medskip
 Relative to Theorem~\ref{thm:justifiable-choice}, we retain the same assumptions and add Strict One-Side
@@ -254,7 +244,7 @@ probability--utility pairs.
 The following statements are equivalent:
 \begin{enumerate}
     \item[(1)] The choice correspondence $c$ satisfies Axioms 1--7.
-    \item[(2)] There exists a nonempty closed subset
+    \item[(2)] There exists a nonempty compact subset
     $\mathcal{M}\subseteq\Delta(S)\times C(X)$ of probability--utility pairs
     such that, for every menu $A\in\mathcal{A}$,
     \[
@@ -733,28 +723,144 @@ $g\in\operatorname*{arg\,max}_{h\in B}U_\nu(h)$.
 By Proposition~\ref{prop:strict-representation}, there are constant
 acts $\hat p,\hat q$ such that $U_\mu(\hat p)>U_\mu(\hat q)$ for
 every $\mu\in\mathcal V$. Choose $\beta\in(0,1)$ small enough that,
-for $B_\beta:=\beta B+(1-\beta)\hat q$ and
-$g_\beta:=\beta g+(1-\beta)\hat q$, we have
-$U_\nu(g_\beta)<U_\nu(\hat p)$. Affinity implies
-$g_\beta\in\operatorname*{arg\,max}_{h\in B_\beta}U_\nu(h)$.
+for $\hat B_\beta:=\beta B+(1-\beta)\hat q$ and
+$\hat g_\beta:=\beta g+(1-\beta)\hat q$, we have
+$U_\nu(\hat g_\beta)<U_\nu(\hat p)$. Affinity implies
+$\hat g_\beta\in\operatorname*{arg\,max}_{h\in\hat B_\beta}U_\nu(h)$.
 
-For $t\in(0,1)$, let $g_\beta^t:=(1-t)g_\beta+t\hat p$.
-Then, for every $h\in B_\beta$,
+For $t\in(0,1)$, let $\hat g_\beta^t:=(1-t)\hat g_\beta+t\hat p$.
+Then, for every $h\in\hat B_\beta$,
 \[
- U_\nu(g_\beta^t)-U_\nu(h)
- \geq t\bigl[U_\nu(\hat p)-U_\nu(g_\beta)\bigr]>0.
+ U_\nu(\hat g_\beta^t)-U_\nu(h)
+ \geq t\bigl[U_\nu(\hat p)-U_\nu(\hat g_\beta)\bigr]>0.
 \]
 Since $\nu_n\to\nu$ uniformly, for each fixed $t$ the difference
 remains strictly positive under $U_{\nu_n}$, uniformly over
-$h\in B_\beta$, for all sufficiently large $n$. Hence
-$g_\beta^t\in c(B_\beta\cup\{g_\beta^t\})$, because
+$h\in\hat B_\beta$, for all sufficiently large $n$. Hence
+$\hat g_\beta^t\in c(\hat B_\beta\cup\{\hat g_\beta^t\})$, because
 $\nu_n\in\mathcal W$. Letting $t\downarrow0$, Continuity gives
-$g_\beta\in c(B_\beta)$, and Independence then yields $g\in c(B)$.
+$\hat g_\beta\in c(\hat B_\beta)$, and Independence then yields $g\in c(B)$.
 
 Thus every $U_\nu$-maximizer is chosen, so $\nu\in\mathcal W$.
 Therefore $\mathcal W$ is closed in $\mathcal V$, hence compact.
 Since $\mathcal W\subseteq\mathcal V$,
 $U_\nu(\hat p)>U_\nu(\hat q)$ for every $\nu\in\mathcal W$.
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:representation}}
+% Statement (2) assumes compactness of the set of pairs. Axiom 7 assumes f in A.
+
+\begin{proof}[\textnormal{\textit{Necessity}}]
+Suppose that statement (2) holds and, for each $(\pi,u)\in\mathcal M$, define $\nu_{\pi,u}(x,s):=\pi(s)u(x)$. Since $(\pi,u)\mapsto\nu_{\pi,u}$ is continuous and $\mathcal M$ is nonempty and compact, its image is a nonempty compact subset of $C(X\times S)$. Moreover, $U_{\nu_{\pi,u}}=V_{\pi,u}$ and $U_{\nu_{\pi,u}}(\hat p)-U_{\nu_{\pi,u}}(\hat q)=\mathds{E}_{\hat p}(u)-\mathds{E}_{\hat q}(u)>0$ for every $(\pi,u)\in\mathcal M$, so Theorem~\ref{thm:justifiable-choice} implies that $c$ satisfies Axioms 1--6.
+
+To verify Axiom 7, fix $A\in\mathcal A$, $f\in A$ and $g\in\mathcal F$, and suppose, toward a contradiction, that $f\notin c(A\cup\{g(s)\})$ for every $s\in S$ but $f\in c(A\cup\{g\})$. By the representation, there exists $(\pi,u)\in\mathcal M$ such that $f$ maximizes $V_{\pi,u}$ on $A\cup\{g\}$ and hence on $A$. Since this same pair cannot make $f$ a maximizer on $A\cup\{g(s)\}$, we have $\mathds{E}_{g(s)}(u)>V_{\pi,u}(f)$ for every $s\in S$. Multiplying these inequalities by $\pi(s)$ and summing over $s\in S$ yields $V_{\pi,u}(g)>V_{\pi,u}(f)$, a contradiction.
+
+\end{proof}
+
+\begin{proof}[\textnormal{\textit{Sufficiency}}]
+\setcounter{claim}{0}
+\renewcommand{\theHclaim}{T2.\arabic{claim}}
+Suppose that $c$ satisfies Axioms 1--7, and let $\mathcal V,\mathcal W,\hat p,\hat q$ be as in the proof of Theorem~\ref{thm:justifiable-choice}. Fix a full-support lottery $q\in\Delta(X)$. For each $\nu\in\mathcal V$, define
+\[
+ u_\nu(x):=\sum_{s\in S}\nu(x,s),\qquad
+ m_\nu:=\min_{x\in X}u_\nu(x),\qquad
+ M_\nu:=\max_{x\in X}u_\nu(x).
+\]
+
+Since $U_\nu(p)=\mathds{E}_p(u_\nu)$, these extrema describe the range of $U_\nu$ on constant acts. The prizes attaining them may depend on $\nu$.
+
+We first choose a common mixture weight so that the boundary level in the maximal-menu construction of Theorem~\ref{thm:justifiable-choice} lies strictly inside this range. This allows us to transfer the implication of Axiom 7 at that level to arbitrary acts by mixing with a constant act. We then extend weak one-side monotonicity to the closure of the resulting family and recover the probability--utility pairs.
+\begin{claim}\label{cl:T2-lambda}
+There exists $\lambda\in(0,1)$ such that
+\[
+    m_\nu<U_\nu(f_\lambda)<M_\nu
+\]
+for every $\nu\in\mathcal V$ and every $f\in\mathcal F$, where $f_\lambda:=\lambda f+(1-\lambda)q$.
+\end{claim}
+\begin{proof}
+Fix $\nu\in\mathcal V$. By Proposition~\ref{prop:strict-representation}, $U_\nu(\hat p)>U_\nu(\hat q)$, so $u_\nu:=\sum_{s\in S}\nu(\cdot,s)$ is nonconstant. Since $u_\nu$ is continuous, the sets on which it is strictly above $m_\nu$ and strictly below $M_\nu$ are nonempty and open in $X$. As $q$ has full support, both sets have strictly positive probability under $q$. Consequently, $m_\nu<U_\nu(q)<M_\nu$.
+
+Consider the metric space $E:=\mathcal V\times\mathcal F\times[0,1]$, endowed with the maximum product metric. Since $\mathcal V$ is compact by Proposition~\ref{prop:strict-representation} and $\mathcal F$ is compact as established in Section~\ref{sec:result}, $E$ is compact as a finite product of compact metric spaces.
+
+Define $\varphi:E\to\mathbb R$ by $\varphi(\nu,f,\lambda):=U_\nu(f_\lambda)$.
+The map $\varphi$ is continuous by the continuity of the mixture operation and the joint continuity of $(\nu,f)\mapsto U_\nu(f)$. Moreover, the maps $\nu\mapsto m_\nu$ and $\nu\mapsto M_\nu$ are continuous, since $\nu\mapsto u_\nu$ is continuous from $C(X\times S)$ to $C(X)$ and the minimum and maximum functionals are continuous on $C(X)$ under the supremum norm. Hence,
+\[
+    O:=\{(\nu,f,\lambda)\in E:m_\nu<\varphi(\nu,f,\lambda)<M_\nu\}
+\]
+is open in $E$. Since $\varphi(\nu,f,0)=U_\nu(q)$, the preceding full-support argument implies that the compact set $K:=\mathcal V\times\mathcal F\times\{0\}$ is contained in $O$.
+
+By compactness of $K$ and openness of $O$,\footnote{This claim's proof is a simple application of the following traditional compactness result: Let $O\subset E$ be an open set from a metric space $E$ and $K\subset O$ be a compact set. Then, $\exists\delta>0$ such that $\forall x\in K$, $B_E(x,\delta)\subset O$.} there exists $\varepsilon\in(0,1)$ such that $B_E(z,\varepsilon)\subseteq O$ for every $z\in K$. Choose any $\lambda\in(0,\varepsilon)$. Since $d_E\big((\nu,f,\lambda),(\nu,f,0)\big)=\lambda<\varepsilon$, we have $(\nu,f,\lambda)\in O$ for every $\nu\in\mathcal V$ and every $f\in\mathcal F$, which proves the claim.
+\end{proof}
+
+From now on, we fix $\lambda$ as in Claim \ref{cl:T2-lambda} and carry out the construction in the proof of Theorem~\ref{thm:justifiable-choice} with this $\lambda$ and the lottery $q$. Let $\mathcal W_0$ be the set of all utilities $\nu^*$ obtained in that construction from some $A\in\mathcal A$ and some $f\in c(A)$, and let $\overline{\mathcal W_0}$ be its closure in $C(X\times S)$. By the proof of Theorem~\ref{thm:justifiable-choice}, $\mathcal W_0\subseteq\mathcal W$ and every $f\in c(A)$ maximizes $U_{\nu^*}$ on $A$ for the corresponding $\nu^*\in\mathcal W_0$. Since $\mathcal W$ is compact, $\overline{\mathcal W_0}$ is a nonempty compact subset of $\mathcal W$, and consequently
+\begin{equation}\label{eq:T2-rep}
+c(A)=\bigcup_{\nu\in\overline{\mathcal W_0}}\operatorname*{arg\,max}_{g\in A}U_\nu(g)\quad\text{for every } A\in\mathcal A,
+\end{equation}
+where the inclusion $\subseteq$ holds because every choice is justified by some element of $\mathcal W_0$, and the inclusion $\supseteq$ holds because $\overline{\mathcal W_0}\subseteq\mathcal W$. Moreover, $U_\nu(\hat p)>U_\nu(\hat q)$ for every $\nu\in\overline{\mathcal W_0}$.
+\begin{claim}\label{cl:T2-strictOSM}
+For every $\nu\in\mathcal W_0$ and all $g,h\in\mathcal F$, if $U_\nu(g(s))>U_\nu(h)$ for every $s\in S$, then $U_\nu(g)>U_\nu(h)$.
+\end{claim}
+\begin{proof}
+Fix $\nu\in\mathcal W_0$. By construction, there exist a full-support act $f_\lambda$ and a maximal menu $M^*$ for $f_\lambda$ such that $M^*=\{j\in\mathcal F:U_\nu(j)\leq U^*\}$, $U^*:=U_\nu(f_\lambda)$. Fix $g,h\in\mathcal F$ such that $U_\nu(g(s))>U_\nu(h)$ for every $s\in S$. By Claim~\ref{cl:T2-lambda},\footnote{Unlike in Theorem~\ref{thm:justifiable-choice}, where the reference acts $g^-$ and $g^+$ may be arbitrary acts, mixing here must preserve the hypothesis of Axiom 7, which concerns the outcomes of an act viewed as constant acts. Mixing with a nonconstant act $j$ adds the term $(1-\alpha)[U_\nu(j(s))-U_\nu(j)]$ to each comparison, and this term may be negative.} $m_\nu<U^*<M_\nu$, so there exist constant acts $x^-,x^+\in\Delta(X)$ such that $U_\nu(x^-)<U^*<U_\nu(x^+)$. Hence, by affinity, there exist $\alpha\in(0,1]$ and $x\in\{x^-,x^+\}$ such that $U_\nu(\alpha h+(1-\alpha)x)=U^*$.
+
+Let $g_\alpha:=\alpha g+(1-\alpha)x$ and $h_\alpha:=\alpha h+(1-\alpha)x$. By affinity, for every $s\in S$, $U_\nu(g_\alpha(s))-U_\nu(h_\alpha)=\alpha[U_\nu(g(s))-U_\nu(h)]>0$. Thus, $U_\nu(g_\alpha(s))>U_\nu(h_\alpha)=U^*$ for every $s\in S$. By maximality of $M^*$, $f_\lambda\notin c(M^*\cup\{g_\alpha(s)\})$ for every $s\in S$. By Strict One-Side Monotonicity, $f_\lambda\notin c(M^*\cup\{g_\alpha\})$. Since $f_\lambda\in c(M^*)$, it follows that $g_\alpha\notin M^*$, and therefore $U_\nu(g_\alpha)>U^*=U_\nu(h_\alpha)$. By affinity and since $\alpha>0$, we conclude that $U_\nu(g)>U_\nu(h)$.
+\end{proof}
+\begin{claim}\label{cl:T2-OSM}
+For every $\nu\in\overline{\mathcal W_0}$ and all $f,g\in\mathcal F$, if $U_\nu(g(s))\ge U_\nu(f)$ for every $s\in S$, then $U_\nu(g)\ge U_\nu(f)$.
+\end{claim}
+\begin{proof}
+Fix $\nu\in\overline{\mathcal W_0}$ and $g,h\in\mathcal F$ such that $U_\nu(g(s))\geq U_\nu(h)$ for every $s\in S$. Fix $\alpha\in(0,1)$ and define $\hat g_\alpha:=\alpha g+(1-\alpha)\hat p$ and $\hat h_\alpha:=\alpha h+(1-\alpha)\hat q$. By affinity and since $U_\nu(\hat p)>U_\nu(\hat q)$, we have $U_\nu(\hat g_\alpha(s))>U_\nu(\hat h_\alpha)$ for every $s\in S$. Let $(\nu_k)$ be a sequence in $\mathcal W_0$ converging to $\nu$. By continuity and finiteness of $S$, there exists $K\in\mathbb N$ such that $U_{\nu_k}(\hat g_\alpha(s))>U_{\nu_k}(\hat h_\alpha)$ for every $s\in S$ and every $k\geq K$. By Claim~\ref{cl:T2-strictOSM}, $U_{\nu_k}(\hat g_\alpha)>U_{\nu_k}(\hat h_\alpha)$ for every $k\geq K$. Letting $k\to\infty$ and subsequently $\alpha\uparrow1$, continuity yields $U_\nu(g)\geq U_\nu(h)$.
+\end{proof}
+\begin{claim}\label{cl:T2-affine}
+For every $\nu\in\overline{\mathcal W_0}$, there exists $s_\nu\in S$ such that $\nu(\cdot,s_\nu)$ is nonconstant and, for every $s\in S$,
+\[
+\nu(\cdot,s)=\alpha_\nu(s)\,\nu(\cdot,s_\nu)+\beta_\nu(s)
+\]
+for some $\alpha_\nu(s)\ge0$ and $\beta_\nu(s)\in\mathbb R$, with $\alpha_\nu(s_\nu)=1$ and $\beta_\nu(s_\nu)=0$.
+\end{claim}
+\begin{proof}
+Fix $\nu\in\overline{\mathcal W_0}$. Since $\sum_{s\in S}[\mathds{E}_{\hat p}(\nu(\cdot,s))-\mathds{E}_{\hat q}(\nu(\cdot,s))]=U_\nu(\hat p)-U_\nu(\hat q)>0$, there exists $s_\nu\in S$ such that $\nu(\cdot,s_\nu)$ is nonconstant. Suppose, toward a contradiction, that $\nu(\cdot,s')$ is not a nonnegative affine transformation of $\nu(\cdot,s_\nu)$ for some $s'\in S$. In particular, $\nu(\cdot,s')$ is nonconstant, and the two functions are von Neumann--Morgenstern utilities of two distinct nontrivial preferences over $\Delta(X)$. As in the proof of Claim 1 in Step 2 of the proof of Theorem 2 in Ok, Ortoleva and Riella (2012), there exist $p,p'\in\Delta(X)$ such that\footnote{By uniqueness of expected utility representations, the two nonconstant components induce distinct rankings. Thus some pair of lotteries is strictly ranked by one component and weakly ranked in the opposite direction by the other. If one component is indifferent, mix the lottery that should be strictly preferred under that component with a strictly better lottery. If its value is already maximal, mix the other lottery with a strictly worse one. Nonconstancy guarantees that one of these perturbations is possible, and continuity preserves the strict comparison for a sufficiently small mixture weight. Relabel the lotteries if necessary. See Ok, Ortoleva and Riella (2012, footnote 10).}
+\begin{equation}\label{eq:T2-reversal}
+\mathds{E}_p(\nu(\cdot,s_\nu))>\mathds{E}_{p'}(\nu(\cdot,s_\nu))\quad\text{and}\quad\mathds{E}_p(\nu(\cdot,s'))<\mathds{E}_{p'}(\nu(\cdot,s')).
+\end{equation}
+
+Define the act $g$ by $g(s):=p$ if $\mathds{E}_p(\nu(\cdot,s))\le\mathds{E}_{p'}(\nu(\cdot,s))$ and $g(s):=p'$ otherwise, so that, in each state, $g$ yields the lottery that $\nu(\cdot,s)$ ranks lower. Then $U_\nu(g)=\sum_{s\in S}\min\{\mathds{E}_p(\nu(\cdot,s)),\mathds{E}_{p'}(\nu(\cdot,s))\}$, and \eqref{eq:T2-reversal} implies that this sum is strictly smaller than $U_\nu(p)=\sum_{s\in S}\mathds{E}_p(\nu(\cdot,s))$, because of the term corresponding to $s_\nu$, and strictly smaller than $U_\nu(p')$, because of the term corresponding to $s'$. Let $f$ be the constant act $p$ if $U_\nu(p)\le U_\nu(p')$ and the constant act $p'$ otherwise. Since $g(s)\in\{p,p'\}$ for every $s\in S$, we have $U_\nu(g(s))\ge U_\nu(f)$ for every $s\in S$, and Claim \ref{cl:T2-OSM} yields $U_\nu(g)\ge U_\nu(f)=\min\{U_\nu(p),U_\nu(p')\}$, a contradiction. Hence every $\nu(\cdot,s)$ is a nonnegative affine transformation of $\nu(\cdot,s_\nu)$ and, since $\nu(\cdot,s_\nu)$ is nonconstant, the coefficients corresponding to $s_\nu$ are necessarily $\alpha_\nu(s_\nu)=1$ and $\beta_\nu(s_\nu)=0$.
+\end{proof}
+\begin{claim}\label{cl:T2-pairs}
+For every $\nu\in\overline{\mathcal W_0}$, let $D_\nu:=U_\nu(\hat p)-U_\nu(\hat q)>0$ and define $\pi_\nu$ on $S$ and $u_\nu$ on $X$ by
+\[
+\pi_\nu(s):=\frac{\mathds{E}_{\hat p}(\nu(\cdot,s))-\mathds{E}_{\hat q}(\nu(\cdot,s))}{D_\nu}
+\quad\text{and}\quad
+u_\nu(x):=\frac{\sum_{s\in S}\nu(x,s)-U_\nu(\hat q)}{D_\nu}.
+\]
+Then $\pi_\nu\in\Delta(S)$, $u_\nu\in C(X)$, $\mathds{E}_{\hat p}(u_\nu)=1$, $\mathds{E}_{\hat q}(u_\nu)=0$, and
+\begin{equation}\label{eq:T2-factor}
+U_\nu(f)=U_\nu(\hat q)+D_\nu\,V_{\pi_\nu,u_\nu}(f)\quad\text{for every } f\in\mathcal F.
+\end{equation}
+Moreover, the map $\nu\mapsto(\pi_\nu,u_\nu)$ from $\overline{\mathcal W_0}$ to $\Delta(S)\times C(X)$ is continuous.
+\end{claim}
+\begin{proof}
+Fix $\nu\in\overline{\mathcal W_0}$, let $s_\nu$, $\alpha_\nu$ and $\beta_\nu$ be as in Claim \ref{cl:T2-affine}, and write $v:=\nu(\cdot,s_\nu)$, $a:=\sum_{s\in S}\alpha_\nu(s)$ and $b:=\sum_{s\in S}\beta_\nu(s)$, where $a\ge\alpha_\nu(s_\nu)=1$. By Claim \ref{cl:T2-affine}, $\mathds{E}_{\hat p}(\nu(\cdot,s))-\mathds{E}_{\hat q}(\nu(\cdot,s))=\alpha_\nu(s)\,[\mathds{E}_{\hat p}(v)-\mathds{E}_{\hat q}(v)]$ for every $s\in S$, and summing over $s$ gives $D_\nu=a\,[\mathds{E}_{\hat p}(v)-\mathds{E}_{\hat q}(v)]$. Hence $\mathds{E}_{\hat p}(v)>\mathds{E}_{\hat q}(v)$ and $\pi_\nu(s)=\alpha_\nu(s)/a$ for every $s\in S$, which shows that $\pi_\nu\in\Delta(S)$. Similarly, Claim \ref{cl:T2-affine} gives $\sum_{s\in S}\nu(x,s)=a\,v(x)+b$ for every $x\in X$ and $U_\nu(\hat q)=a\,\mathds{E}_{\hat q}(v)+b$, so that
+\[
+u_\nu=\frac{v-\mathds{E}_{\hat q}(v)}{\mathds{E}_{\hat p}(v)-\mathds{E}_{\hat q}(v)}.
+\]
+
+Thus $u_\nu$ is a positive affine transformation of $v$, it belongs to $C(X)$, and it satisfies $\mathds{E}_{\hat p}(u_\nu)=1$ and $\mathds{E}_{\hat q}(u_\nu)=0$.
+
+To obtain \eqref{eq:T2-factor}, observe that, for every $f\in\mathcal F$, Claim \ref{cl:T2-affine} yields $U_\nu(f)=\sum_{s\in S}[\alpha_\nu(s)\,\mathds{E}_{f(s)}(v)+\beta_\nu(s)]=a\,V_{\pi_\nu,v}(f)+b$. Since $v=[\mathds{E}_{\hat p}(v)-\mathds{E}_{\hat q}(v)]\,u_\nu+\mathds{E}_{\hat q}(v)$ and $\pi_\nu\in\Delta(S)$, we have $V_{\pi_\nu,v}(f)=[\mathds{E}_{\hat p}(v)-\mathds{E}_{\hat q}(v)]\,V_{\pi_\nu,u_\nu}(f)+\mathds{E}_{\hat q}(v)$, and therefore
+\[
+U_\nu(f)=D_\nu\,V_{\pi_\nu,u_\nu}(f)+a\,\mathds{E}_{\hat q}(v)+b=D_\nu\,V_{\pi_\nu,u_\nu}(f)+U_\nu(\hat q).
+\]
+
+Finally, the maps $\nu\mapsto U_\nu(\hat p)$, $\nu\mapsto U_\nu(\hat q)$ and $\nu\mapsto\mathds{E}_{\hat p}(\nu(\cdot,s))-\mathds{E}_{\hat q}(\nu(\cdot,s))$ are continuous on $C(X\times S)$, since $|\mathds{E}_p(\phi)-\mathds{E}_p(\psi)|\le\|\phi-\psi\|_\infty$ for all $\phi,\psi\in C(X)$ and $p\in\Delta(X)$, and the map $\nu\mapsto\sum_{s\in S}\nu(\cdot,s)$ is continuous from $C(X\times S)$ to $C(X)$. Since $\overline{\mathcal W_0}$ is compact and $D_\nu$ is continuous and strictly positive, $\min_{\nu\in\overline{\mathcal W_0}}D_\nu>0$. Thus both $\pi_\nu$ and $u_\nu$ are quotients of maps that are continuous in $\nu$ by a continuous map that does not vanish on $\overline{\mathcal W_0}$, and hence they depend continuously on $\nu$.
+\end{proof}
+
+We can now complete the proof. Let $\mathcal M:=\{(\pi_\nu,u_\nu):\nu\in\overline{\mathcal W_0}\}$. By Claim \ref{cl:T2-pairs}, $\mathcal M$ is the image of the nonempty compact set $\overline{\mathcal W_0}$ under a continuous map, and it is therefore a nonempty compact subset of $\Delta(S)\times C(X)$. Moreover, since $D_\nu>0$, \eqref{eq:T2-factor} shows that $U_\nu$ is a positive affine transformation of $V_{\pi_\nu,u_\nu}$, so that both functions have the same maximizers on every menu. Together with \eqref{eq:T2-rep}, this yields
+\[
+c(A)=\bigcup_{\nu\in\overline{\mathcal W_0}}\operatorname*{arg\,max}_{g\in A}U_\nu(g)=\bigcup_{(\pi,u)\in\mathcal M}\operatorname*{arg\,max}_{g\in A}V_{\pi,u}(g)\quad\text{for every } A\in\mathcal A,
+\]
+and Claim \ref{cl:T2-pairs} also gives $\mathds{E}_{\hat p}(u)=1>0=\mathds{E}_{\hat q}(u)$ for every $(\pi,u)\in\mathcal M$, which completes the proof.
 \renewcommand{\qedsymbol}{$\blacksquare$}
 \end{proof}
 
